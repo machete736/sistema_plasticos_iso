@@ -1,19 +1,30 @@
 // admin-panel/app/admin/layout.tsx
-import React from 'react';
+import React, { Suspense } from 'react'; // 1. Importar Suspense
+import { Toaster } from 'sonner';
 import Sidebar from './components/sidebar';
+import ToastListener from './components/toast-listener';
 
 export default function AdminLayout({
-  children, // Aquí se renderizará la página que estés visitando (Dashboard, Stock, etc.)
+  children, 
 }: {
   children: React.ReactNode;
 }) {
   return (
     <div className="min-h-screen bg-gray-100 flex">
       
-      {/* 1. Sidebar Fijo a la izquierda */}
+      {/* 2. AGREGAR LOS COMPONENTES DE NOTIFICACIÓN AQUÍ */}
+      {/* Toaster es el contenedor visual de las alertas */}
+      <Toaster position="top-right" richColors closeButton />
+      
+      {/* ToastListener escucha la URL. Debe ir en Suspense */}
+      <Suspense fallback={null}>
+        <ToastListener />
+      </Suspense>
+
+      {/* 3. Sidebar Fijo a la izquierda */}
       <Sidebar />
 
-      {/* 2. Contenedor Principal (a la derecha del sidebar) */}
+      {/* 4. Contenedor Principal (a la derecha del sidebar) */}
       <div className="flex-1 flex flex-col ml-64 transition-all duration-300">
         
         {/* Navbar Superior (Header) */}
@@ -31,14 +42,14 @@ export default function AdminLayout({
           </div>
         </header>
 
-        {/* 3. Contenido Dinámico (Aquí cambia la página) */}
+        {/* Contenido Dinámico */}
         <main className="flex-1 p-8 overflow-y-auto">
           {children}
         </main>
         
-        {/* Footer simple */}
+        {/* Footer */}
         <footer className="bg-white border-t p-4 text-center text-xs text-gray-500">
-          &copy; 2024 Plásticos ISO 9001 System. Todos los derechos reservados.
+          &copy; 2025 Plásticos ISO 9001 System. Todos los derechos reservados.
         </footer>
 
       </div>
